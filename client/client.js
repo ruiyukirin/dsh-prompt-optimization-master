@@ -247,7 +247,11 @@ const CSS = `
 .dsh-pe-page input[type=number]{width:120px}
 .dsh-pe-actions{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--dsw-alias-border-l1)}
 .dsh-pe-page button{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-overlay);color:var(--dsw-alias-label-primary);border-radius:6px;padding:6px 16px;font:inherit;cursor:pointer}
-.dsh-pe-page button.primary{background:var(--dsw-alias-brand-primary);border-color:transparent;color:#fff}
+.dsh-pe-page button.primary{
+  background:var(--dsw-alias-button-primary-fill,var(--dsw-alias-brand-primary,var(--dsw-alias-label-primary,#0f1115)));
+  border-color:transparent;
+  color:var(--dsw-alias-label-primary-foreground,var(--dsw-alias-bg-base,#fff));
+}
 .dsh-pe-page button[disabled]{opacity:.5;cursor:not-allowed}
 .dsh-pe-saved{color:var(--dsw-alias-label-secondary);font-size:11px}
 .dsh-pe-page select{background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);border:1px solid var(--dsw-alias-border-l1);border-radius:6px;padding:5px 8px;font:inherit;max-width:360px;box-sizing:border-box}

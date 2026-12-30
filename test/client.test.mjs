@@ -111,7 +111,7 @@ function loadClient(options = {}) {
     useCallback: (...args) => activeHarness.api.useCallback(...args),
     useEffect: (...args) => activeHarness.api.useEffect(...args),
   }
-  const record = { fetchCalls: [], setDraft: [], cancelCalls: 0, enhancers: [], toasts: [] }
+  const record = { fetchCalls: [], setDraft: [], cancelCalls: 0, enhancers: [], toasts: [], css: '' }
   let draft = ''
   let inputPhase = 'plain'
   let sessionId = 'session-test'
@@ -193,7 +193,7 @@ function loadClient(options = {}) {
     window,
     document: {
       body,
-      head: { appendChild: () => {} },
+      head: { appendChild: (node) => { record.css += node.textContent } },
       createElement: () => ({
         tagName: 'div',
         dataset: {},
@@ -671,6 +671,12 @@ section('17. 设置页渲染与保存')
   check('有最小字数输入', Boolean(numberInput), numberInput && numberInput.props)
   const saveButton = flat.find((n) => n.type === 'button' && /保存|Save/.test(String(n.props.children)))
   check('有保存按钮', Boolean(saveButton), saveButton && saveButton.props.children)
+  // In the dark theme the primary fill is nearly white. Its label must follow the paired token.
+  const primary = app.record.css.match(/\.dsh-pe-page\s+button\.primary\s*\{([^}]*)\}/)?.[1] || ''
+  check('保存按钮使用宿主配套的主按钮底色与文字色',
+    saveButton?.props.className === 'primary' &&
+    /background\s*:\s*var\(--dsw-alias-button-primary-fill\b/.test(primary) &&
+    /(?:^|;)\s*color\s*:\s*var\(--dsw-alias-label-primary-foreground\b/.test(primary), primary)
   const closeButton = flat.find((n) => n.type === 'button' && /关闭|Close/.test(String(n.props.children)))
   check('有壳层给的关闭按钮', Boolean(closeButton), closeButton && closeButton.props.children)
 }
